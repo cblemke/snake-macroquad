@@ -4,21 +4,15 @@
 
 Recoge puntos, esquiva trampas y decide cuándo cruzar la puerta. Cuando te apetezca cambiar las reglas, el juego incluye un **creador de mapas** para diseñar tus propios tableros y probarlos en el acto.
 
-[Empezar a jugar](#arranque) · [Crear un mapa](#creador-de-mapas) · [Ampliar el juego](#ampliar-la-plantilla)
+## Jugar en Windows
+
+**[Descargar Snake · Circuito para Windows (64 bits)](https://github.com/cblemke/snake-macroquad/releases/latest/download/snake-circuito-windows-x64.exe)**
+
+Guarda y abre el `.exe`. No requiere instalación ni necesitas Rust o Cargo para jugar.
 
 ![Partida de Snake · Circuito: serpiente verde, cuadrícula oscura y un punto dorado en el primer nivel.](docs/campana.png)
 
-## Arranque
-
-Instala [Rust estable](https://rustup.rs/) y ejecuta estos comandos desde un escritorio gráfico:
-
-```sh
-git clone https://github.com/cblemke/snake-macroquad.git
-cd snake-macroquad
-cargo run --locked
-```
-
-En Linux necesitas X11 o XWayland y OpenGL. Para compilar con audio instala las bibliotecas de desarrollo de ALSA si no las tienes (`libasound2-dev` en Debian y Ubuntu). Los efectos vienen incluidos; para añadir música, pon una pista Ogg Vorbis en `src/sound/snake-arcade.ogg`. El juego la carga al arrancar desde la raíz del proyecto y funciona sin ella.
+### Controles
 
 | Acción | Controles |
 | --- | --- |
@@ -43,6 +37,14 @@ La [guía del editor](docs/niveles.md) explica los controles, el formato de los 
 
 ## Ampliar la plantilla
 
+Si vas a modificar el juego, instala [Rust estable](https://rustup.rs/) y ejecútalo desde su código fuente:
+
+```sh
+git clone https://github.com/cblemke/snake-macroquad.git
+cd snake-macroquad
+cargo run --locked
+```
+
 La [guía de ampliación](docs/ampliar.md) propone dos primeras modificaciones: añadir un freno y diseñar un potenciador. Empieza por el módulo que corresponda a lo que quieras cambiar:
 
 | Quiero cambiar… | Abro… |
@@ -64,15 +66,6 @@ cargo clippy --locked --all-targets -- -D warnings
 
 La prueba de campaña reproduce una ruta por nivel con las reglas reales. Así verifica que es posible recoger los puntos, esquivar las patrullas y cruzar las diez puertas.
 
-### Si aparece «Audio thread died» en WSLg
+## Preguntas frecuentes
 
-Si antes se lee `Can't open PCM device` o `Unknown PCM default`, el problema es la salida de audio. Macroquad usa ALSA en Linux, pero WSLg envía el sonido a Windows mediante PulseAudio y normalmente no expone una tarjeta en `/dev/snd`.
-
-En Ubuntu o Debian, instala el puente de ALSA a PulseAudio si falta y vuelve a abrir el juego:
-
-```sh
-sudo apt install libasound2-plugins
-cargo run --locked
-```
-
-Si ALSA sigue intentando abrir una tarjeta, configura su salida predeterminada en `~/.asoundrc` con `pcm.!default { type pulse }` (adapta el bloque si ya tienes una configuración). En una sesión WSLg normal, `PULSE_SERVER` apunta a `unix:/mnt/wslg/PulseServer`. No hace falta arrancar otro servidor de audio dentro de WSL.
+Consulta las [preguntas frecuentes](docs/faq.md) para compilar en Linux o Windows, añadir música o resolver el error de audio de WSLg. Si no encuentras tu caso, puedes [abrir una incidencia](https://github.com/cblemke/snake-macroquad/issues).

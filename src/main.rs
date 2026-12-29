@@ -1,5 +1,7 @@
 //! Menú principal y navegación entre la campaña y el creador de mapas.
 
+#![cfg_attr(all(windows, not(debug_assertions)), windows_subsystem = "windows")]
+
 mod audio;
 mod editor;
 mod game;
