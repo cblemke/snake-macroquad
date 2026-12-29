@@ -1,0 +1,8 @@
+[package]
+name = "snake-plantilla"
+version = "0.1.0"
+edition = "2024"
+description = "Plantilla didáctica de Snake con Rust y Macroquad"
+
+[dependencies]
+macroquad = { version = "0.4", features = ["audio"] }

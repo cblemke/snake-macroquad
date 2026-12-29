@@ -1,0 +1,9 @@
+/target/
+/records.txt
+/mapas/
+/src/sound/Snake Arcade.mp3
+/src/sound/snake-arcade.ogg
+*:Zone.Identifier
+/.agents/
+/.aws/
+/.codex/
